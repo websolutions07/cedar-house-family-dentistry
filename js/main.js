@@ -474,4 +474,47 @@ document.addEventListener('DOMContentLoaded', () => {
     }, { passive: true });
   }
 
+  /* 14. Mobile-Only Floating Book Visit Pill Auto-Hide Near Forms & Before/After Slider */
+  const floatingConcierge = document.querySelector('.floating-concierge');
+  if (floatingConcierge) {
+    let formInView = false;
+    let sliderDragging = false;
+
+    const syncFloatingVisibility = () => {
+      if (window.innerWidth >= 768) {
+        floatingConcierge.classList.remove('is-mobile-hidden');
+        return;
+      }
+      floatingConcierge.classList.toggle('is-mobile-hidden', formInView || sliderDragging);
+    };
+
+    const formTargets = document.querySelectorAll('#contact-appointment-form, .booking-card form');
+    if (formTargets.length && typeof IntersectionObserver !== 'undefined') {
+      const visibleForms = new Set();
+      const formObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) visibleForms.add(entry.target);
+          else visibleForms.delete(entry.target);
+        });
+        formInView = visibleForms.size > 0;
+        syncFloatingVisibility();
+      }, { threshold: 0.15 });
+      formTargets.forEach((el) => formObserver.observe(el));
+    }
+
+    const sliderEl = document.getElementById('ba-container');
+    if (sliderEl) {
+      const startDrag = () => { sliderDragging = true; syncFloatingVisibility(); };
+      const endDrag = () => { sliderDragging = false; syncFloatingVisibility(); };
+      sliderEl.addEventListener('touchstart', startDrag, { passive: true });
+      sliderEl.addEventListener('mousedown', startDrag);
+      window.addEventListener('touchend', endDrag, { passive: true });
+      window.addEventListener('touchcancel', endDrag, { passive: true });
+      window.addEventListener('mouseup', endDrag);
+    }
+
+    window.addEventListener('resize', syncFloatingVisibility);
+    syncFloatingVisibility();
+  }
+
 });
