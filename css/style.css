@@ -2201,3 +2201,260 @@ h1, h2, h3, h4 {
   .nav .logo.logo--img { padding: 3px 10px; border-radius: 10px; }
   .nav .logo.logo--img img { height: 36px; }
 }
+
+/* ==========================================================================
+   MOBILE-ONLY POLISH (< 768px & < 640px) — Desktop (>= 768px) Untouched
+   ========================================================================== */
+@media (max-width: 767px) {
+  /* 7. Mobile Overflow Safety Net */
+  html, body {
+    overflow-x: hidden;
+    max-width: 100%;
+  }
+  header, section, footer {
+    max-width: 100%;
+  }
+  .container {
+    padding-left: 16px;
+    padding-right: 16px;
+    max-width: 100%;
+  }
+  .estimator-layout > *,
+  .apple-tech-grid > *,
+  .awards-grid > *,
+  .featured-post > *,
+  .blog-grid > *,
+  .fact-grid > *,
+  .provide-row > * {
+    min-width: 0;
+  }
+
+  /* 1. Mobile Footer Clearance (pb-28) */
+  .site-footer {
+    padding-bottom: 112px;
+  }
+
+  /* 2. Mobile FAB Auto-Hide Transition */
+  .floating-concierge .concierge-book-btn {
+    transition: opacity 0.22s ease, transform 0.22s ease;
+  }
+  .floating-concierge.is-mobile-hidden .concierge-book-btn {
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(10px);
+  }
+
+  /* 3. Home Page: Patient Testimonials Horizontal Snap Carousel & Milestones Padding */
+  .testi-marquee-lane {
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    mask-image: none;
+    -webkit-mask-image: none;
+    padding: 8px 16px;
+    scrollbar-width: none;
+  }
+  .testi-marquee-lane::-webkit-scrollbar {
+    display: none;
+  }
+  .testi-marquee-track {
+    animation: none !important;
+    transform: none !important;
+    display: flex;
+    gap: 16px;
+    width: max-content;
+  }
+  .testi-stream-card[aria-hidden="true"] {
+    display: none;
+  }
+  .testi-stream-card {
+    flex: 0 0 85vw;
+    min-width: 85vw;
+    width: 85vw;
+    max-width: 340px;
+    scroll-snap-align: center;
+    padding: 20px 18px;
+  }
+  .story-scroll-track {
+    padding-left: 16px;
+    padding-right: 16px;
+    scroll-padding-inline: 16px;
+  }
+
+  /* 4. Services Page: Estimator, 4-Card Tech Grid, Before/After Slider */
+  .estimator-box {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden;
+    padding: 20px 16px;
+    border-radius: 20px;
+    margin: 28px 0;
+  }
+  .estimator-layout {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  .estimator-opt-btn {
+    padding: 14px;
+    gap: 10px;
+  }
+  .estimator-display-card {
+    padding: 20px 16px;
+  }
+  .estimator-display-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .estimator-grid-metrics {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  .apple-tech-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+    margin-top: 28px;
+  }
+  .apple-tech-card {
+    padding: 22px 18px;
+  }
+  .ba-container {
+    touch-action: pan-y;
+  }
+  .ba-label {
+    font-size: 9.5px;
+    padding: 4px 8px;
+    max-width: 44%;
+    white-space: normal;
+    line-height: 1.25;
+    top: 10px;
+  }
+  .ba-label-before {
+    left: 10px;
+  }
+  .ba-label-after {
+    right: 10px;
+  }
+
+  /* 5. About Us Page: Awards & Accreditations, Stats & Careers Cards */
+  .award-tabs {
+    grid-template-columns: 1fr;
+    gap: 10px;
+    margin-bottom: 28px;
+  }
+  .award-tab {
+    padding: 14px 16px;
+  }
+  .awards-grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+    padding: 16px 0;
+  }
+  .trophy-card {
+    min-height: 260px;
+    height: auto;
+    padding: 24px 20px;
+  }
+  .trophy-card .mark {
+    margin: 36px auto 12px;
+    width: 104px;
+    height: 104px;
+  }
+  .fact-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  .fact-card {
+    padding: 20px;
+  }
+  .job-card {
+    padding: 20px;
+  }
+  .job-card .top {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  .job-card .top .btn,
+  .about-intro .btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  /* 6. Blog & Clinical Insights Page: Featured Post & Grid Cards */
+  .featured-post {
+    grid-template-columns: 1fr !important;
+    margin-bottom: 36px !important;
+  }
+  .featured-post .ph {
+    min-height: 220px !important;
+  }
+  .featured-post .txt {
+    padding: 22px 18px !important;
+  }
+  .featured-post .meta {
+    flex-wrap: wrap !important;
+    gap: 4px 8px !important;
+    font-size: 12px !important;
+  }
+  .blog-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  .blog-card::after {
+    background: linear-gradient(to top, rgba(2, 6, 23, 0.96) 0%, rgba(2, 6, 23, 0.72) 55%, transparent 100%);
+  }
+  .blog-card .txt {
+    left: 20px;
+    right: 20px;
+    bottom: 20px;
+  }
+  .blog-card h4 {
+    font-size: 18px;
+    line-height: 1.35;
+    overflow-wrap: break-word;
+  }
+}
+
+@media (min-width: 640px) and (max-width: 767px) {
+  .apple-tech-grid,
+  .blog-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 639px) {
+  /* 2. Compact Mobile FABs (< 640px) */
+  .floating-concierge {
+    right: 12px;
+    bottom: 12px;
+    gap: 8px;
+  }
+  .concierge-call-btn {
+    width: 40px;
+    height: 40px;
+  }
+  .concierge-call-btn svg {
+    width: 18px;
+    height: 18px;
+  }
+  .concierge-book-btn {
+    font-size: 12px;
+    padding: 8px 14px;
+  }
+
+  /* 4. Services Hero Heading Mobile Fit (< 640px) */
+  .svc-apple-hero .container {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+  .svc-apple-hero h1 {
+    font-size: 28px;
+    line-height: 1.2;
+    overflow-wrap: break-word;
+    word-break: break-word;
+  }
+  .svc-apple-hero h1 br {
+    display: none;
+  }
+}
